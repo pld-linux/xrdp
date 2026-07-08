@@ -42,20 +42,9 @@
  
  [Xvnc]
  param=Xvnc
---- xrdp-0.10.4.1/xrdp/xrdp.ini.in~	2025-07-07 12:37:24.000000000 +0000
-+++ xrdp-0.10.4.1/xrdp/xrdp.ini.in	2026-01-02 11:41:07.518022458 +0000
-@@ -4,7 +4,9 @@
- 
- ; fork a new process for each incoming connection
- fork=true
--
-+; IP address to listen
-+; ;address=127.0.0.1
-+;
- ; ports to listen on, number alone means listen on all interfaces
- ; 0.0.0.0 or :: if ipv6 is configured
- ; space between multiple occurrences
-@@ -201,10 +203,10 @@
+--- xrdp-0.10.6.1/xrdp/xrdp.ini.in.orig	2026-07-07 01:05:19.000000000 +0000
++++ xrdp-0.10.6.1/xrdp/xrdp.ini.in	2026-07-08 06:11:47.687843684 +0000
+@@ -204,10 +204,10 @@
  
  [Logging]
  ; Note: Log levels can be any of: core, error, warning, info, debug, or trace
@@ -68,7 +57,7 @@
  #EnableConsole=false
  #ConsoleLevel=INFO
  #EnableProcessId=false
-@@ -240,17 +242,17 @@
+@@ -243,17 +243,17 @@
  ; Some session types such as Xorg and Xvnc start a display server.
  ; Startup command-line parameters for the display server are configured
  ; in sesman.ini. See and configure also sesman.ini.
@@ -96,28 +85,7 @@
  
  [Xvnc]
  name=Xvnc
-@@ -286,13 +288,13 @@
- ; Generic VNC Proxy
- ; Tailor this to specific hosts and VNC instances by specifying an ip
- ; and port and setting a suitable name.
--[vnc-any]
--name=vnc-any
--lib=libvnc.@lib_extension@
--ip=ask
--port=ask5900
--username=na
--password=ask
-+#[vnc-any]
-+#name=vnc-any
-+#lib=libvnc.@lib_extension@
-+#ip=ask
-+#port=ask5900
-+#username=na
-+#password=ask
- #pamusername=asksame
- #pampassword=asksame
- #delay_ms=2000
-@@ -309,15 +311,15 @@
+@@ -316,15 +316,15 @@
  ; Generic RDP proxy using NeutrinoRDP
  ; Tailor this to specific hosts by specifying an ip and port and setting
  ; a suitable name.
